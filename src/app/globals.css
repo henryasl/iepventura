@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/*
+ * Tokens de identidad I.E.P. Ventura.
+ * Morado institucional, amarillo oro, morado claro y fondo lila.
+ * El amarillo se usa como fondo/borde; para texto sobre blanco se usa
+ * "gold-ink" (contraste AA) sin cambiar la identidad.
+ */
+@theme {
+  --color-ventura-purple: #442561;
+  --color-ventura-purple-dark: #2f1847;
+  --color-ventura-yellow: #ffbc13;
+  --color-ventura-yellow-soft: #fff3d1;
+  --color-ventura-light: #6b4c9a;
+  --color-ventura-bg: #f8f5fa;
+  --color-ventura-gold-ink: #7a4a00;
+  --color-ventura-border: #e9e2f0;
+
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-ventura: 1.75rem;
+  --shadow-soft: 0 18px 45px -22px rgb(68 37 97 / 0.35);
+  --shadow-card: 0 10px 30px -18px rgb(68 37 97 / 0.28);
+
+  --animate-floaty: floaty 5s ease-in-out infinite;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ventura-bg);
+    color: #334155;
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    color: var(--color-ventura-purple);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ventura-yellow);
+    outline-offset: 3px;
+    border-radius: 0.35rem;
+  }
+
+  ::selection {
+    background-color: var(--color-ventura-yellow);
+    color: var(--color-ventura-purple);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility blob {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+}
+
+@utility container-ventura {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Texto enriquecido del panel: Markdown ya sanitizado por react-markdown. */
+.prose-ventura {
+  color: #475569;
+  line-height: 1.8;
+}
+.prose-ventura p {
+  margin-block: 0.9em;
+}
+.prose-ventura h2,
+.prose-ventura h3 {
+  margin-block: 1.4em 0.5em;
+  font-weight: 700;
+}
+.prose-ventura ul,
+.prose-ventura ol {
+  margin-block: 0.8em;
+  padding-left: 1.4rem;
+}
+.prose-ventura ul {
+  list-style: disc;
+}
+.prose-ventura ol {
+  list-style: decimal;
+}
+.prose-ventura a {
+  color: var(--color-ventura-purple);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-ventura blockquote {
+  border-left: 4px solid var(--color-ventura-yellow);
+  padding-left: 1rem;
+  color: #64748b;
+}

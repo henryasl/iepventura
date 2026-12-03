@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inicial | Colegio Ventura</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ventura: {
+              purple: "#442561",
+              yellow: "#FFBC13",
+              light: "#6B4C9A",
+              bg: "#f8f5fa",
+            },
+          },
+          fontFamily: {
+            sans: ["Nunito", "sans-serif"],
+            heading: ["Poppins", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class="font-sans text-gray-700 bg-ventura-bg">
+  <header class="bg-white shadow-md sticky top-0 z-40">
+    <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center space-x-3">
+        <div class="w-10 h-10 bg-ventura-purple text-ventura-yellow rounded-xl flex items-center justify-center font-bold text-xl border-2 border-ventura-yellow">V</div>
+        <div>
+          <span class="block text-xl font-heading font-extrabold text-ventura-purple leading-none">VENTURA</span>
+          <span class="text-xs text-gray-500 font-bold tracking-widest uppercase">Colegio Privado</span>
+        </div>
+      </a>
+
+      <a href="index.html#niveles" class="text-ventura-purple font-bold hover:text-ventura-light transition">
+        ← Volver
+      </a>
+    </div>
+  </header>
+
+  <section class="py-16">
+    <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <span class="inline-block bg-ventura-yellow/20 text-ventura-purple border border-ventura-yellow px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
+          Nivel Inicial
+        </span>
+
+        <h1 class="text-4xl md:text-5xl font-heading font-extrabold text-ventura-purple leading-tight mb-4">
+          Aprender jugando, explorando y creando
+        </h1>
+
+        <p class="text-gray-600 leading-relaxed mb-6">
+          En Inicial acompañamos el desarrollo socioemocional, el lenguaje y la motricidad con experiencias activas y un entorno seguro.
+          Introducimos retos STEAM (ciencia, arte y creatividad) de forma lúdica y aplicamos principios de neuroeducación para mejorar atención y motivación.
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-4 mb-8">
+          <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+            <h3 class="font-bold text-ventura-purple mb-2"><i class="fas fa-brain text-ventura-yellow mr-2"></i>Neuroeducación</h3>
+            <p class="text-sm text-gray-600">Rutinas, emoción y juego guiado para aprender con sentido.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+            <h3 class="font-bold text-ventura-purple mb-2"><i class="fas fa-flask text-ventura-yellow mr-2"></i>STEAM</h3>
+            <p class="text-sm text-gray-600">Experimentos simples, construcción y creatividad desde temprana edad.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="index.html#contacto" class="bg-ventura-purple text-white font-bold py-3 px-6 rounded-full shadow hover:bg-ventura-light transition text-center">
+            Solicitar información
+          </a>
+          <a href="index.html#niveles" class="border-2 border-ventura-purple text-ventura-purple font-bold py-3 px-6 rounded-full hover:bg-purple-50 transition text-center">
+            Ver niveles
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-8 shadow-xl border border-gray-100">
+        <h2 class="text-2xl font-heading font-bold text-ventura-purple mb-4">Edades y enfoque</h2>
+        <ul class="space-y-3 text-gray-600">
+          <li class="flex items-start"><i class="fas fa-check-circle text-ventura-yellow mt-1 mr-2"></i>3, 4 y 5 años.</li>
+          <li class="flex items-start"><i class="fas fa-check-circle text-ventura-yellow mt-1 mr-2"></i>Psicomotricidad y autonomía.</li>
+          <li class="flex items-start"><i class="fas fa-check-circle text-ventura-yellow mt-1 mr-2"></i>Lenguaje y habilidades sociales.</li>
+          <li class="flex items-start"><i class="fas fa-check-circle text-ventura-yellow mt-1 mr-2"></i>Ambiente seguro y acompañamiento a familias.</li>
+        </ul>
+
+        <div class="mt-6 p-5 rounded-2xl bg-ventura-bg border border-purple-100">
+          <p class="text-sm text-gray-600">
+            ¿Quieres reservar vacante? Usa el botón de Chat o WhatsApp en la página principal.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-gray-900 text-gray-400 text-center py-8 text-xs">
+    © 2025 I.E.P. Ventura. Todos los derechos reservados.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,153 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { revalidateTag } from "next/cache";
+import { requireAdmin, AuthError } from "@/lib/auth/guard";
+import {
+  aboutSchema,
+  admissionSchema,
+  contactSchema,
+  seoSchema,
+  socialSchema,
+} from "@/lib/content/settings";
+import { SITE_CONTENT_TAG } from "@/lib/content/constants";
+import { logAudit } from "@/lib/security/audit";
+
+export interface SettingsActionState {
+  ok: boolean;
+  message?: string;
+}
+
+const text = (formData: FormData, name: string) => String(formData.get(name) ?? "").trim();
+const lines = (formData: FormData, name: string) =>
+  text(formData, name)
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+const num = (formData: FormData, name: string) => Number(text(formData, name) || 0);
+const bool = (formData: FormData, name: string) => formData.get(name) === "on";
+
+export async function saveSettingsAction(
+  _previous: SettingsActionState,
+  formData: FormData,
+): Promise<SettingsActionState> {
+  const contact = contactSchema.safeParse({
+    phoneDisplay: text(formData, "contact_phoneDisplay"),
+    phone: text(formData, "contact_phone"),
+    whatsapp: text(formData, "contact_whatsapp"),
+    email: text(formData, "contact_email"),
+    address: text(formData, "contact_address"),
+    officeHours: text(formData, "contact_officeHours"),
+    mapUrl: text(formData, "contact_mapUrl"),
+  });
+  if (!contact.success) {
+    return { ok: false, message: `Contacto: ${contact.error.issues[0]?.message ?? "datos inválidos"}` };
+  }
+
+  const social = socialSchema.safeParse({
+    facebook: text(formData, "social_facebook") || null,
+    instagram: text(formData, "social_instagram") || null,
+    tiktok: text(formData, "social_tiktok") || null,
+  });
+  if (!social.success) {
+    return { ok: false, message: `Redes: ${social.error.issues[0]?.message ?? "URL inválida"}` };
+  }
+
+  const promotionLines = lines(formData, "admission_promotions");
+  const promotions = promotionLines.map((line, index) => {
+    const [id, title, detail, confirmedRaw, expiresAt] = line.split("|").map((part) => part.trim());
+    return {
+      id: id || `promo-${index + 1}`,
+      title: title ?? "",
+      detail: detail ?? "",
+      confirmed: (confirmedRaw ?? "").toLowerCase() === "sí" || (confirmedRaw ?? "").toLowerCase() === "si",
+      expiresAt: expiresAt || null,
+    };
+  });
+
+  const stepLines = lines(formData, "admission_steps");
+  const steps = stepLines.map((line) => {
+    const [title, detail] = line.split("|").map((part) => part.trim());
+    return { title: title ?? "", detail: detail ?? "" };
+  });
+
+  const admission = admissionSchema.safeParse({
+    year: num(formData, "admission_year"),
+    startDate: text(formData, "admission_startDate") || null,
+    startDateLabel: text(formData, "admission_startDateLabel") || null,
+    requirements: lines(formData, "admission_requirements"),
+    steps,
+    schedule: {
+      inicial: text(formData, "admission_schedule_inicial"),
+      primaria: text(formData, "admission_schedule_primaria"),
+    },
+    costs: {
+      currency: text(formData, "admission_cost_currency"),
+      ingreso: num(formData, "admission_cost_ingreso"),
+      matricula: num(formData, "admission_cost_matricula"),
+      pension: num(formData, "admission_cost_pension"),
+      confirmed: bool(formData, "admission_cost_confirmed"),
+      note: text(formData, "admission_cost_note"),
+    },
+    promotions,
+    activePromotionId: text(formData, "admission_activePromotionId") || null,
+    uniformNote: text(formData, "admission_uniformNote"),
+  });
+  if (!admission.success) {
+    return {
+      ok: false,
+      message: `Admisión: ${admission.error.issues[0]?.path.join(".")} — ${admission.error.issues[0]?.message ?? "datos inválidos"}`,
+    };
+  }
+
+  const about = aboutSchema.safeParse({
+    methodology: text(formData, "about_methodology"),
+    methodologyBullets: lines(formData, "about_methodologyBullets"),
+    mission: text(formData, "about_mission"),
+    vision: text(formData, "about_vision"),
+    history: text(formData, "about_history"),
+    historyBullets: lines(formData, "about_historyBullets"),
+    commitments: lines(formData, "about_commitments"),
+  });
+  if (!about.success) {
+    return { ok: false, message: `Nosotros: ${about.error.issues[0]?.message ?? "datos inválidos"}` };
+  }
+
+  const seo = seoSchema.safeParse({
+    title: text(formData, "seo_title"),
+    description: text(formData, "seo_description"),
+  });
+  if (!seo.success) {
+    return { ok: false, message: `SEO: ${seo.error.issues[0]?.message ?? "datos inválidos"}` };
+  }
+
+  try {
+    const { supabase, profile } = await requireAdmin();
+    const { error } = await supabase.from("site_settings").upsert(
+      [
+        { key: "contact", value: contact.data, updated_by: profile.id },
+        { key: "social", value: social.data, updated_by: profile.id },
+        { key: "admission", value: admission.data, updated_by: profile.id },
+        { key: "about", value: about.data, updated_by: profile.id },
+        { key: "seo", value: seo.data, updated_by: profile.id },
+      ],
+      { onConflict: "key" },
+    );
+
+    if (error) return { ok: false, message: "No se pudieron guardar los ajustes." };
+
+    await logAudit({
+      actorId: profile.id,
+      actorEmail: profile.email,
+      action: "update",
+      tableName: "site_settings",
+      rowId: "contact,social,admission,about,seo",
+    });
+  } catch (error) {
+    if (error instanceof AuthError) return { ok: false, message: error.message };
+    return { ok: false, message: "No se pudieron guardar los ajustes." };
+  }
+
+  revalidateTag(SITE_CONTENT_TAG, { expire: 0 });
+  redirect("/admin/contenido?ok=1");
+}

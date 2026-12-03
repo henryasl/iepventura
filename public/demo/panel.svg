@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Vista previa del panel principal de la intranet">
+  <rect width="1200" height="800" fill="#f8f5fa"/>
+  <rect width="1200" height="34" fill="#fef3c7"/>
+  <text x="600" y="22" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#92400e">Modo demostración · Datos ficticios · Solo lectura</text>
+  <rect y="34" width="1200" height="58" fill="#ffffff"/>
+  <line x1="0" y1="92" x2="1200" y2="92" stroke="#e2e8f0"/>
+  <circle cx="34" cy="63" r="14" fill="#ffbc13"/>
+  <text x="58" y="60" font-family="Poppins, Segoe UI, sans-serif" font-size="13" font-weight="800" fill="#442561">VENTURA</text>
+  <text x="58" y="74" font-family="Nunito, Segoe UI, sans-serif" font-size="7" font-weight="700" letter-spacing="1.5" fill="#94a3b8">INTRANET DEMO</text>
+  <text x="270" y="60" font-family="Poppins, Segoe UI, sans-serif" font-size="15" font-weight="800" fill="#442561">Hola, Lucía</text>
+  <text x="270" y="76" font-family="Nunito, Segoe UI, sans-serif" font-size="10" fill="#64748b">Mateo Fernández Rojas · 5 años A</text>
+  <circle cx="1110" cy="63" r="18" fill="#f1f5f9"/>
+  <circle cx="1110" cy="63" r="4" fill="#64748b"/>
+  <path d="M1102 72c2-6 14-6 16 0" stroke="#64748b" stroke-width="2" fill="none"/>
+  <rect x="0" y="92" width="240" height="708" fill="#ffffff"/>
+  <line x1="240" y1="92" x2="240" y2="800" stroke="#e2e8f0"/>
+  <rect x="16" y="110" width="208" height="54" rx="10" fill="#f8f5fa"/>
+  <text x="28" y="132" font-family="Nunito, Segoe UI, sans-serif" font-size="8" font-weight="700" fill="#94a3b8">ESTUDIANTE</text>
+  <text x="28" y="150" font-family="Nunito, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#334155">Mateo Fernández · 5 años</text>
+  <rect x="12" y="180" width="216" height="34" rx="9" fill="#442561"/>
+  <text x="28" y="202" font-family="Nunito, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Panel principal</text>
+  <text x="28" y="240" font-family="Nunito, Segoe UI, sans-serif" font-size="11" fill="#475569">Estudiante</text>
+  <text x="28" y="274" font-family="Nunito, Segoe UI, sans-serif" font-size="11" fill="#475569">Cursos</text>
+  <text x="28" y="308" font-family="Nunito, Segoe UI, sans-serif" font-size="11" fill="#475569">Asistencia</text>
+  <text x="28" y="342" font-family="Nunito, Segoe UI, sans-serif" font-size="11" fill="#475569">Horario</text>
+  <text x="28" y="376" font-family="Nunito, Segoe UI, sans-serif" font-size="11" fill="#475569">Observaciones</text>
+  <text x="28" y="410" font-family="Nunito, Segoe UI, sans-serif" font-size="11" fill="#475569">Recursos</text>
+  <text x="28" y="444" font-family="Nunito, Segoe UI, sans-serif" font-size="11" fill="#475569">Mi perfil</text>
+  <line x1="16" y1="720" x2="224" y2="720" stroke="#e2e8f0"/>
+  <text x="20" y="744" font-family="Nunito, Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#334155">Lucía Fernández Rojas</text>
+  <text x="20" y="760" font-family="Nunito, Segoe UI, sans-serif" font-size="8" fill="#94a3b8">Apoderada demo</text>
+
+  <text x="270" y="130" font-family="Poppins, Segoe UI, sans-serif" font-size="20" font-weight="800" fill="#442561">Panel principal</text>
+  <text x="270" y="150" font-family="Nunito, Segoe UI, sans-serif" font-size="10" fill="#64748b">Resumen del año académico 2027. Toda la información es de demostración.</text>
+  <text x="270" y="184" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="800" fill="#334155">Mis hijos</text>
+
+  <rect x="270" y="198" width="430" height="170" rx="14" fill="#ffffff" stroke="#442561"/>
+  <circle cx="308" cy="238" r="22" fill="#442561"/>
+  <text x="308" y="243" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-size="12" font-weight="800" fill="#ffbc13">MF</text>
+  <text x="342" y="234" font-family="Poppins, Segoe UI, sans-serif" font-size="13" font-weight="800" fill="#1e293b">Mateo Fernández Rojas</text>
+  <text x="342" y="250" font-family="Nunito, Segoe UI, sans-serif" font-size="9" fill="#64748b">Inicial · 5 años “A”</text>
+  <text x="342" y="264" font-family="Nunito, Segoe UI, sans-serif" font-size="8" fill="#94a3b8">Código VNT-INI-001</text>
+  <rect x="286" y="286" width="190" height="46" rx="9" fill="#f8fafc"/>
+  <text x="298" y="302" font-family="Nunito, Segoe UI, sans-serif" font-size="7" font-weight="700" fill="#64748b">ASISTENCIA B2</text>
+  <text x="298" y="322" font-family="Poppins, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#1e293b">96%</text>
+  <rect x="494" y="286" width="190" height="46" rx="9" fill="#f8fafc"/>
+  <text x="506" y="302" font-family="Nunito, Segoe UI, sans-serif" font-size="7" font-weight="700" fill="#64748b">CURSOS</text>
+  <text x="506" y="322" font-family="Poppins, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#1e293b">5</text>
+  <rect x="286" y="342" width="92" height="16" rx="8" fill="#f1f5f9"/>
+  <text x="296" y="353" font-family="Nunito, Segoe UI, sans-serif" font-size="7" fill="#475569">Comunicación A</text>
+  <rect x="386" y="342" width="78" height="16" rx="8" fill="#f1f5f9"/>
+  <text x="396" y="353" font-family="Nunito, Segoe UI, sans-serif" font-size="7" fill="#475569">Matemática A</text>
+  <rect x="472" y="342" width="86" height="16" rx="8" fill="#f1f5f9"/>
+  <text x="482" y="353" font-family="Nunito, Segoe UI, sans-serif" font-size="7" fill="#475569">Ciencia y Tec.</text>
+
+  <rect x="720" y="198" width="430" height="170" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  <circle cx="758" cy="238" r="22" fill="#6b4c9a"/>
+  <text x="758" y="243" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-size="12" font-weight="800" fill="#ffbc13">VF</text>
+  <text x="792" y="234" font-family="Poppins, Segoe UI, sans-serif" font-size="13" font-weight="800" fill="#1e293b">Valeria Fernández Rojas</text>
+  <text x="792" y="250" font-family="Nunito, Segoe UI, sans-serif" font-size="9" fill="#64748b">Primaria · 3er Grado “B”</text>
+  <text x="792" y="264" font-family="Nunito, Segoe UI, sans-serif" font-size="8" fill="#94a3b8">Código VNT-PRI-023</text>
+  <rect x="736" y="286" width="190" height="46" rx="9" fill="#f8fafc"/>
+  <text x="748" y="302" font-family="Nunito, Segoe UI, sans-serif" font-size="7" font-weight="700" fill="#64748b">ASISTENCIA B2</text>
+  <text x="748" y="322" font-family="Poppins, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#1e293b">94%</text>
+  <rect x="944" y="286" width="190" height="46" rx="9" fill="#f8fafc"/>
+  <text x="956" y="302" font-family="Nunito, Segoe UI, sans-serif" font-size="7" font-weight="700" fill="#64748b">CURSOS</text>
+  <text x="956" y="322" font-family="Poppins, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#1e293b">7</text>
+  <rect x="736" y="342" width="104" height="16" rx="8" fill="#f1f5f9"/>
+  <text x="746" y="353" font-family="Nunito, Segoe UI, sans-serif" font-size="7" fill="#475569">Comunicación AD</text>
+  <rect x="848" y="342" width="80" height="16" rx="8" fill="#f1f5f9"/>
+  <text x="858" y="353" font-family="Nunito, Segoe UI, sans-serif" font-size="7" fill="#475569">Matemática A</text>
+  <rect x="936" y="342" width="94" height="16" rx="8" fill="#f1f5f9"/>
+  <text x="946" y="353" font-family="Nunito, Segoe UI, sans-serif" font-size="7" fill="#475569">Ciencia y Tec. AD</text>
+
+  <text x="270" y="404" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="800" fill="#334155">Resumen de Mateo</text>
+  <g>
+    <rect x="270" y="418" width="210" height="72" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="284" y="438" font-family="Nunito, Segoe UI, sans-serif" font-size="7" font-weight="700" fill="#64748b">ASISTENCIA B2</text>
+    <text x="284" y="462" font-family="Poppins, Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#1e293b">96%</text>
+    <rect x="490" y="418" width="210" height="72" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="504" y="438" font-family="Nunito, Segoe UI, sans-serif" font-size="7" font-weight="700" fill="#64748b">FALTAS</text>
+    <text x="504" y="462" font-family="Poppins, Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#1e293b">2</text>
+    <rect x="710" y="418" width="210" height="72" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="724" y="438" font-family="Nunito, Segoe UI, sans-serif" font-size="7" font-weight="700" fill="#64748b">TARDANZAS</text>
+    <text x="724" y="462" font-family="Poppins, Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#1e293b">2</text>
+    <rect x="930" y="418" width="220" height="72" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="944" y="438" font-family="Nunito, Segoe UI, sans-serif" font-size="7" font-weight="700" fill="#64748b">CURSOS</text>
+    <text x="944" y="462" font-family="Poppins, Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#1e293b">5</text>
+  </g>
+
+  <rect x="270" y="508" width="880" height="250" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="286" y="534" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="800" fill="#334155">Últimas calificaciones</text>
+  <text x="1122" y="534" text-anchor="end" font-family="Nunito, Segoe UI, sans-serif" font-size="8" font-weight="700" fill="#442561">Ver todos los cursos</text>
+  <g font-family="Nunito, Segoe UI, sans-serif">
+    <line x1="286" y1="552" x2="1134" y2="552" stroke="#f1f5f9"/>
+    <text x="286" y="576" font-size="10" font-weight="700" fill="#1e293b">Comunicación</text>
+    <text x="286" y="590" font-size="8" fill="#94a3b8">Prof. Jorge Salazar</text>
+    <rect x="1064" y="564" width="30" height="24" rx="6" fill="#ecfdf5"/>
+    <text x="1079" y="580" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">A</text>
+    <line x1="286" y1="602" x2="1134" y2="602" stroke="#f1f5f9"/>
+    <text x="286" y="626" font-size="10" font-weight="700" fill="#1e293b">Matemática</text>
+    <text x="286" y="640" font-size="8" fill="#94a3b8">Prof. Ana Belén Chávez</text>
+    <rect x="1064" y="614" width="30" height="24" rx="6" fill="#f5f3ff"/>
+    <text x="1079" y="630" text-anchor="middle" font-size="10" font-weight="800" fill="#442561">AD</text>
+    <line x1="286" y1="652" x2="1134" y2="652" stroke="#f1f5f9"/>
+    <text x="286" y="676" font-size="10" font-weight="700" fill="#1e293b">Ciencia y Tecnología</text>
+    <text x="286" y="690" font-size="8" fill="#94a3b8">Prof. Luis Mamani</text>
+    <rect x="1064" y="664" width="30" height="24" rx="6" fill="#ecfdf5"/>
+    <text x="1079" y="680" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">A</text>
+    <line x1="286" y1="702" x2="1134" y2="702" stroke="#f1f5f9"/>
+    <text x="286" y="726" font-size="10" font-weight="700" fill="#1e293b">Personal Social</text>
+    <text x="286" y="740" font-size="8" fill="#94a3b8">Prof. Diego Herrera</text>
+    <rect x="1064" y="714" width="30" height="24" rx="6" fill="#f5f3ff"/>
+    <text x="1079" y="730" text-anchor="middle" font-size="10" font-weight="800" fill="#442561">AD</text>
+  </g>
+</svg>
