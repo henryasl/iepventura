@@ -6,7 +6,9 @@ import { requireAdmin, AuthError } from "@/lib/auth/guard";
 import {
   aboutSchema,
   admissionSchema,
+  announcementSchema,
   contactSchema,
+  heroSchema,
   seoSchema,
   socialSchema,
 } from "@/lib/content/settings";
@@ -121,8 +123,74 @@ export async function saveSettingsAction(
     return { ok: false, message: `SEO: ${seo.error.issues[0]?.message ?? "datos inválidos"}` };
   }
 
+  const benefits = lines(formData, "hero_benefits").map((line) => {
+    const [title, detail] = line.split("|").map((part) => part.trim());
+    return { title: title ?? "", detail: detail ?? "" };
+  });
+
+  const hero = heroSchema.safeParse({
+    eyebrow: text(formData, "hero_eyebrow"),
+    title: text(formData, "hero_title"),
+    highlight: text(formData, "hero_highlight"),
+    description: text(formData, "hero_description"),
+    primaryLabel: text(formData, "hero_primaryLabel"),
+    primaryHref: text(formData, "hero_primaryHref"),
+    secondaryLabel: text(formData, "hero_secondaryLabel"),
+    secondaryHref: text(formData, "hero_secondaryHref"),
+    location: text(formData, "hero_location"),
+    imageUrl: text(formData, "hero_imageUrl"),
+    imageAlt: text(formData, "hero_imageAlt"),
+    benefits,
+  });
+  if (!hero.success) {
+    return {
+      ok: false,
+      message: `Portada: ${hero.error.issues[0]?.path.join(".")} — ${hero.error.issues[0]?.message ?? "datos inválidos"}`,
+    };
+  }
+
+  const announcement = announcementSchema.safeParse({
+    active: bool(formData, "announcement_active"),
+    version: "",
+    title: text(formData, "announcement_title"),
+    body: text(formData, "announcement_body"),
+    imageUrl: text(formData, "announcement_imageUrl") || null,
+    ctaLabel: text(formData, "announcement_ctaLabel"),
+    ctaHref: text(formData, "announcement_ctaHref"),
+  });
+  if (!announcement.success) {
+    return {
+      ok: false,
+      message: `Comunicado: ${announcement.error.issues[0]?.path.join(".")} — ${announcement.error.issues[0]?.message ?? "datos inválidos"}`,
+    };
+  }
+
+  const forceAnnouncement = bool(formData, "announcement_force");
+
   try {
     const { supabase, profile } = await requireAdmin();
+
+    const { data: existingAnnouncement } = await supabase
+      .from("site_settings")
+      .select("value")
+      .eq("key", "announcement")
+      .maybeSingle();
+
+    const current = (existingAnnouncement?.value ?? {}) as Record<string, unknown>;
+    const contentChanged =
+      String(current.title ?? "") !== announcement.data.title ||
+      String(current.body ?? "") !== announcement.data.body ||
+      String(current.imageUrl ?? "") !== String(announcement.data.imageUrl ?? "") ||
+      String(current.ctaLabel ?? "") !== announcement.data.ctaLabel ||
+      String(current.ctaHref ?? "") !== announcement.data.ctaHref;
+    const activating = announcement.data.active && !Boolean(current.active);
+    const nextVersion =
+      announcement.data.active &&
+      (forceAnnouncement || activating || contentChanged || !current.version)
+        ? new Date().toISOString()
+        : String(current.version ?? announcement.data.version ?? "sin-version");
+    const announcementValue = { ...announcement.data, version: nextVersion };
+
     const { error } = await supabase.from("site_settings").upsert(
       [
         { key: "contact", value: contact.data, updated_by: profile.id },
@@ -130,6 +198,8 @@ export async function saveSettingsAction(
         { key: "admission", value: admission.data, updated_by: profile.id },
         { key: "about", value: about.data, updated_by: profile.id },
         { key: "seo", value: seo.data, updated_by: profile.id },
+        { key: "hero", value: hero.data, updated_by: profile.id },
+        { key: "announcement", value: announcementValue, updated_by: profile.id },
       ],
       { onConflict: "key" },
     );
@@ -141,7 +211,7 @@ export async function saveSettingsAction(
       actorEmail: profile.email,
       action: "update",
       tableName: "site_settings",
-      rowId: "contact,social,admission,about,seo",
+      rowId: "contact,social,admission,about,seo,hero,announcement",
     });
   } catch (error) {
     if (error instanceof AuthError) return { ok: false, message: error.message };

@@ -9,6 +9,19 @@ export const metadata: Metadata = {
   title: "Noticias y eventos",
   description: "Novedades, eventos y logros de la I.E.P. Ventura en Tacna.",
   alternates: { canonical: "/noticias" },
+  openGraph: {
+    title: "Noticias y eventos",
+    description: "Novedades, eventos y logros de la I.E.P. Ventura en Tacna.",
+    url: "/noticias",
+    type: "website",
+    images: [{ url: "/portada.png", width: 1584, height: 672, alt: "I.E.P. Ventura" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Noticias y eventos",
+    description: "Novedades, eventos y logros de la I.E.P. Ventura en Tacna.",
+    images: ["/portada.png"],
+  },
 };
 
 export default async function NewsIndexPage() {

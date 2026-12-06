@@ -237,3 +237,49 @@ on conflict (id) do nothing;
 -- Equipo: la web anterior usa nombres de ejemplo. No se publican hasta que
 -- el colegio confirme al equipo real (ver docs/PENDIENTES.md).
 -- ---------------------------------------------------------------------------
+
+-- ---------------------------------------------------------------------------
+-- Portada principal y comunicado modal (editables desde el panel)
+-- ---------------------------------------------------------------------------
+insert into public.site_settings (key, value, description) values
+(
+  'hero',
+  $json$
+  {
+    "eyebrow": "Excelencia educativa",
+    "title": "Educación que inspira el",
+    "highlight": "futuro",
+    "description": "En VENTURA formamos líderes con sólidos valores, tecnología y una metodología centrada en el estudiante.",
+    "primaryLabel": "Postula ahora",
+    "primaryHref": "/#admision",
+    "secondaryLabel": "Conócenos",
+    "secondaryHref": "/#nosotros",
+    "location": "Inicial y Primaria · Cono Sur, Tacna",
+    "imageUrl": "/portada.png",
+    "imageAlt": "Estudiantes de Inicial y Primaria de la I.E.P. Ventura",
+    "benefits": [
+      { "title": "Formación Integral", "detail": "Académica y en valores" },
+      { "title": "Innovación Educativa", "detail": "Tecnología en aulas" },
+      { "title": "Acompañamiento", "detail": "Cercano a las familias" },
+      { "title": "Excelencia Académica", "detail": "En todos los niveles" }
+    ]
+  }
+  $json$::jsonb,
+  'Textos e imagen de la portada principal.'
+),
+(
+  'announcement',
+  $json$
+  {
+    "active": true,
+    "version": "2027-admision-01",
+    "title": "Admisión 2027",
+    "body": "Hay descuentos especiales para nuevos ingresantes. Solicita información y conoce el proceso de admisión.",
+    "imageUrl": "/portada.png",
+    "ctaLabel": "Solicitar información",
+    "ctaHref": "/#admision"
+  }
+  $json$::jsonb,
+  'Comunicado del modal de inicio. El administrador lo activa o desactiva.'
+)
+on conflict (key) do nothing;

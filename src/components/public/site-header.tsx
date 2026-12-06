@@ -94,7 +94,7 @@ export function SiteHeader({
               className="inline-flex min-h-9 items-center gap-2 rounded-full border border-ventura-yellow px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide text-ventura-yellow transition hover:bg-ventura-yellow hover:text-ventura-purple"
             >
               <Lock aria-hidden className="size-3.5" />
-              Intranet institucional
+              Intranet
             </Link>
           </div>
         </div>
@@ -103,19 +103,19 @@ export function SiteHeader({
       <div className="container-ventura flex items-center justify-between gap-4 py-3">
         <Link href="/" className="flex items-center gap-3" aria-label="I.E.P. Ventura, ir al inicio">
           <Image
-            src="/logo.png"
-            alt=""
-            width={48}
-            height={44}
-            className="size-11 rounded-xl border-2 border-ventura-yellow object-contain"
+            src="/logo_.png"
+            alt="Logotipo de la I.E.P. Ventura"
+            width={475}
+            height={475}
+            className="size-12 rounded-2xl border border-ventura-border object-contain shadow-sm sm:size-14"
             priority
           />
-          <span className="leading-tight">
-            <span className="block font-heading text-xl font-extrabold tracking-tight text-ventura-purple">
-              VENTURA
+          <span className="flex flex-col justify-center leading-none">
+            <span className="text-[10px] font-semibold tracking-[0.18em] text-slate-500 sm:text-[11px]">
+              Colegio
             </span>
-            <span className="block text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500">
-              Colegio privado
+            <span className="mt-1 font-heading text-xl font-extrabold tracking-tight text-ventura-purple sm:text-2xl">
+              VENTURA
             </span>
           </span>
         </Link>

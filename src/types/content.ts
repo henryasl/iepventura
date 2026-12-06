@@ -66,12 +66,44 @@ export interface SeoSettings {
   description: string;
 }
 
+export interface HeroBenefit {
+  title: string;
+  detail: string;
+}
+
+export interface HeroSettings {
+  eyebrow: string;
+  title: string;
+  highlight: string;
+  description: string;
+  primaryLabel: string;
+  primaryHref: string;
+  secondaryLabel: string;
+  secondaryHref: string;
+  location: string;
+  imageUrl: string;
+  imageAlt: string;
+  benefits: HeroBenefit[];
+}
+
+export interface AnnouncementSettings {
+  active: boolean;
+  version: string;
+  title: string;
+  body: string;
+  imageUrl: string | null;
+  ctaLabel: string;
+  ctaHref: string;
+}
+
 export interface SiteSettings {
   contact: ContactSettings;
   social: SocialSettings;
   admission: AdmissionSettings;
   about: AboutSettings;
   seo: SeoSettings;
+  hero: HeroSettings;
+  announcement: AnnouncementSettings;
 }
 
 export interface Level {

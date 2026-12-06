@@ -14,6 +14,7 @@ Fecha de la última ejecución: **3 de diciembre de 2026** (America/Lima).
 | `npm run typecheck` | OK |
 | `npm run test` | 6 archivos, 35 pruebas, todas OK |
 | `npm run build` | OK; `prebuild` ejecuta typecheck y luego Next compila 13 páginas estáticas y las rutas dinámicas |
+| `node scripts/verify-security.mjs` | 7/7 comprobaciones RLS correctas |
 
 > El build usa `typescript.ignoreBuildErrors` para evitar el proceso hijo de validación de Next,
 > pero el script `prebuild` ejecuta `next typegen && tsc --noEmit` y aborta si hay errores. Los tipos se
@@ -71,21 +72,21 @@ Con `npm run start` y sin variables de Supabase (contenido de respaldo):
 | `/admin/login` | 200, aviso de configuración |
 | `/intranet/login` | 200 |
 
-No se pudo verificar el login real, el panel autenticado ni la intranet con sesión porque no hay
-`.env.local` con un proyecto Supabase.
+Las rutas públicas se verificaron contra el proyecto Supabase configurado. El login del panel y
+la intranet con sesión aún requieren una prueba manual con las cuentas creadas.
 
 ## 4. Checklist de seguridad
 
 | Criterio | Estado | Evidencia |
 | --- | --- | --- |
-| Anónimo no lee `admission_requests`, `contact_messages`, `profiles` ni `audit_log` | **Pendiente de credenciales** | Políticas en `0002_rls.sql`; script `scripts/verify-security.mjs` listo |
-| Anónimo no escribe en tablas de contenido | **Pendiente de credenciales** | Políticas RLS; script de verificación |
-| Formulario de admisión guarda una fila | **Pendiente de credenciales** | Ruta implementada con `service_role` y validación |
-| Campo trampa rechaza el envío | **Pendiente de credenciales** | Comprobación en la ruta; prueba manual pendiente |
-| Límite por IP rechaza el exceso | **Pendiente de credenciales** | RPC + fallback en memoria |
-| `admin` edita y la web refleja el cambio | **Pendiente de credenciales** | `revalidateTag(..., { expire: 0 })` |
-| `demo_parent` no entra a `/admin` | **Pendiente de credenciales** | Proxy + layout + guard |
-| `admin` no crea administradores ni cambia roles | **Pendiente de credenciales** | `requireSuperadmin` + RLS + trigger |
+| Anónimo no lee `admission_requests`, `contact_messages`, `profiles` ni `audit_log` | **Verificado** | `scripts/verify-security.mjs`: 7/7; 0 filas visibles |
+| Anónimo no escribe en tablas de contenido | **Verificado** | HTTP 401 en inserciones anónimas |
+| Formulario de admisión guarda una fila | **Verificado** | Inserción real y limpieza posterior con `service_role` |
+| Campo trampa rechaza el envío | **Verificado** | HTTP 400 y ninguna fila insertada |
+| Límite por IP rechaza el exceso | **Implementado; falta prueba de 6 envíos** | RPC + fallback en memoria |
+| `admin` edita y la web refleja el cambio | **Pendiente de prueba manual** | `revalidateTag(..., { expire: 0 })` |
+| `demo_parent` no entra a `/admin` | **Pendiente de prueba manual** | Proxy + layout + guard |
+| `admin` no crea administradores ni cambia roles | **Pendiente de prueba manual** | `requireSuperadmin` + RLS + trigger |
 | Web sigue mostrando respaldo si Supabase falla | **Verificado sin credenciales** | La home renderizó con `fallbackContent` |
 | Sin secretos en el repositorio | **Verificado** | `.env.local` ausente; búsqueda de patrones antes de publicar |
 | Cabeceras CSP/X-Frame/Referrer/Nosniff | **Implementado** | `next.config.ts` |

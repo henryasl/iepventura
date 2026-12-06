@@ -18,7 +18,7 @@ import { SITE_CONTENT_REVALIDATE_SECONDS, SITE_CONTENT_TAG } from "./constants";
 async function fetchContentFromDatabase(): Promise<SiteContent> {
   const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
-    global: { fetch: fetchWithTimeout(2500) },
+    global: { fetch: fetchWithTimeout(8000) },
   });
 
   const [settingsResult, levelsResult, newsResult, workshopsResult, teamResult, faqsResult] =

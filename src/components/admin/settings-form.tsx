@@ -13,7 +13,7 @@ const initialState: SettingsActionState = { ok: false };
 
 export function SettingsForm({ settings }: { settings: SiteSettings }) {
   const [state, action, pending] = useActionState(saveSettingsAction, initialState);
-  const { contact, social, admission, about, seo } = settings;
+  const { contact, social, admission, about, seo, hero, announcement } = settings;
 
   const promotionsText = admission.promotions
     .map((promo) =>
@@ -24,6 +24,7 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
     .join("\n");
 
   const stepsText = admission.steps.map((step) => `${step.title} | ${step.detail}`).join("\n");
+  const benefitsText = hero.benefits.map((item) => `${item.title} | ${item.detail}`).join("\n");
 
   const inputClass =
     "w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm focus:border-ventura-purple focus:bg-white focus:outline-none";
@@ -131,6 +132,74 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
         <TextArea label="Historia" name="about_history" defaultValue={about.history} rows={4} />
         <TextArea label="Viñetas de historia (una por línea)" name="about_historyBullets" defaultValue={about.historyBullets.join("\n")} rows={3} />
         <TextArea label="Compromisos (uno por línea)" name="about_commitments" defaultValue={about.commitments.join("\n")} rows={3} />
+      </Section>
+
+      <Section
+        title="Portada principal"
+        description="Textos e imagen del hero. Los cambios se ven en la web pública al guardar."
+      >
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Etiqueta superior" name="hero_eyebrow" defaultValue={hero.eyebrow} required />
+          <Field label="Ubicación / admisión" name="hero_location" defaultValue={hero.location} required help="El año de admisión se agrega automáticamente." />
+          <Field label="Título (primera parte)" name="hero_title" defaultValue={hero.title} required className="sm:col-span-2" />
+          <Field label="Palabra resaltada" name="hero_highlight" defaultValue={hero.highlight} required />
+          <Field label="Texto alternativo de la imagen" name="hero_imageAlt" defaultValue={hero.imageAlt} required />
+        </div>
+        <TextArea label="Descripción" name="hero_description" defaultValue={hero.description} rows={3} required />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Botón principal" name="hero_primaryLabel" defaultValue={hero.primaryLabel} required />
+          <Field label="Enlace del botón principal" name="hero_primaryHref" defaultValue={hero.primaryHref} required help="/#admision, /#nosotros o https://..." />
+          <Field label="Botón secundario" name="hero_secondaryLabel" defaultValue={hero.secondaryLabel} required />
+          <Field label="Enlace del botón secundario" name="hero_secondaryHref" defaultValue={hero.secondaryHref} required />
+          <Field label="Imagen de portada" name="hero_imageUrl" defaultValue={hero.imageUrl} required help="Ruta local como /portada.png." className="sm:col-span-2" />
+        </div>
+        <TextArea
+          label="Beneficios (título | detalle por línea)"
+          name="hero_benefits"
+          defaultValue={benefitsText}
+          rows={4}
+          help="Se muestran en la franja inferior del hero. Máximo 6."
+        />
+      </Section>
+
+      <Section
+        title="Comunicado modal"
+        description="Mensaje que aparece una vez al ingresar a la página de inicio. No incluyas montos ni porcentajes: los descuentos se configuran aparte en Admisión."
+      >
+        <label className="flex items-center gap-3 text-sm font-semibold text-slate-700">
+          <input
+            type="checkbox"
+            name="announcement_active"
+            defaultChecked={announcement.active}
+            className="size-4 rounded border-slate-300 accent-ventura-purple"
+          />
+          Mostrar el comunicado en la web
+        </label>
+        <label className="flex items-start gap-3 text-sm font-semibold text-slate-700">
+          <input
+            type="checkbox"
+            name="announcement_force"
+            className="mt-0.5 size-4 rounded border-slate-300 accent-ventura-purple"
+          />
+          <span>
+            Mostrar de nuevo a todos al guardar
+            <span className="block text-xs font-normal text-slate-500">
+              Úsalo cuando quieras relanzar el mismo comunicado. Si editas el contenido, también se
+              mostrará otra vez automáticamente.
+            </span>
+          </span>
+        </label>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Título" name="announcement_title" defaultValue={announcement.title} required />
+          <Field label="Texto del botón" name="announcement_ctaLabel" defaultValue={announcement.ctaLabel} required />
+          <Field label="Enlace del botón" name="announcement_ctaHref" defaultValue={announcement.ctaHref} required />
+          <Field label="Imagen opcional" name="announcement_imageUrl" defaultValue={announcement.imageUrl ?? ""} help="Ruta local o URL https." />
+        </div>
+        <TextArea label="Mensaje" name="announcement_body" defaultValue={announcement.body} rows={4} required />
+        <p className="text-xs text-slate-500">
+          Versión actual: <code>{announcement.version || "sin versión"}</code>. Se actualiza
+          automáticamente al guardar cambios o reactivar el comunicado.
+        </p>
       </Section>
 
       <Section title="SEO" description="Título y descripción para buscadores y redes.">

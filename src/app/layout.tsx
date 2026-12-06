@@ -28,6 +28,10 @@ export const metadata: Metadata = {
   description:
     "Institución Educativa Privada Ventura, Inicial y Primaria en Cono Sur, Tacna. Aprendizaje basado en proyectos, STEAM y neuroeducación.",
   applicationName: "I.E.P. Ventura",
+  category: "education",
+  authors: [{ name: "I.E.P. Ventura" }],
+  creator: "I.E.P. Ventura",
+  publisher: "I.E.P. Ventura",
   keywords: ["colegio Ventura", "Tacna", "Inicial", "Primaria", "Cono Sur", "matrícula"],
   openGraph: {
     type: "website",
@@ -37,10 +41,27 @@ export const metadata: Metadata = {
     description:
       "Inicial y Primaria en Cono Sur, Tacna. Una educación cercana, con proyectos, STEAM y acompañamiento a las familias.",
     url: siteUrl,
+    images: [
+      {
+        url: "/portada.png",
+        width: 1584,
+        height: 672,
+        alt: "Estudiantes de la I.E.P. Ventura",
+      },
+    ],
   },
-  twitter: { card: "summary_large_image" },
-  icons: { icon: "/logo.png" },
+  twitter: {
+    card: "summary_large_image",
+    title: "I.E.P. Ventura | Educación para el futuro",
+    description:
+      "Inicial y Primaria en Cono Sur, Tacna. Educación cercana, proyectos, STEAM y acompañamiento a las familias.",
+    images: ["/portada.png"],
+  },
+  icons: { icon: "/logo_.png", apple: "/logo_.png" },
   robots: { index: true, follow: true },
+  verification: process.env.GOOGLE_SITE_VERIFICATION?.trim()
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION.trim() }
+    : undefined,
 };
 
 export const viewport: Viewport = {
@@ -51,7 +72,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es" className={`${nunito.variable} ${poppins.variable}`}>
+    <html lang="es-PE" className={`${nunito.variable} ${poppins.variable}`}>
       <body className="min-h-dvh bg-ventura-bg font-sans text-slate-700 antialiased">
         {children}
       </body>

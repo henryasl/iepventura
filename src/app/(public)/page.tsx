@@ -12,8 +12,10 @@ import { IntranetPreview } from "@/components/public/intranet-preview";
 import { NewsCard } from "@/components/public/news-card";
 import { TeamSection } from "@/components/public/team-section";
 import { FaqSection } from "@/components/public/faq-section";
+import { AnnouncementModal } from "@/components/public/announcement-modal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { safeHttpUrl } from "@/lib/utils";
+import { SITE_URL } from "@/lib/supabase/config";
 
 export const revalidate = 3600;
 
@@ -28,7 +30,24 @@ export async function generateMetadata(): Promise<Metadata> {
       description: settings.seo.description,
       url: "/",
       type: "website",
+      images: [
+        {
+          url: "/portada.png",
+          width: 1584,
+          height: 672,
+          alt: "Estudiantes de la I.E.P. Ventura",
+        },
+      ],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: settings.seo.title,
+      description: settings.seo.description,
+      images: ["/portada.png"],
+    },
+    authors: [{ name: "I.E.P. Ventura" }],
+    creator: "I.E.P. Ventura",
+    publisher: "I.E.P. Ventura",
   };
 }
 
@@ -40,11 +59,23 @@ export default async function HomePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "School",
+    "@id": `${SITE_URL}/#school`,
     name: "I.E.P. Ventura",
     description: settings.seo.description,
-    url: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000",
+    url: SITE_URL,
+    logo: `${SITE_URL}/logo_.png`,
+    image: `${SITE_URL}/portada.png`,
     telephone: settings.contact.phone,
     email: settings.contact.email,
+    areaServed: "Tacna, Perú",
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "07:30",
+        closes: "16:00",
+      },
+    ],
     address: {
       "@type": "PostalAddress",
       streetAddress: settings.contact.address,
@@ -65,7 +96,9 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      <Hero admissionYear={settings.admission.year} />
+      <AnnouncementModal announcement={settings.announcement} />
+
+      <Hero hero={settings.hero} admissionYear={settings.admission.year} />
 
       <section id="nosotros" className="bg-white py-20">
         <div className="container-ventura grid items-center gap-12 lg:grid-cols-2">

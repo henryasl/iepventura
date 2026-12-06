@@ -68,6 +68,49 @@ export const seoSchema = z.object({
   description: z.string().min(20).max(180),
 });
 
+const hrefSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(300)
+  .refine(
+    (value) => value.startsWith("/") || value.startsWith("#") || /^https:\/\//.test(value),
+    "Usa una ruta interna, un ancla o una URL https.",
+  );
+
+export const heroSchema = z.object({
+  eyebrow: z.string().trim().min(2).max(80),
+  title: z.string().trim().min(5).max(120),
+  highlight: z.string().trim().min(2).max(60),
+  description: z.string().trim().min(20).max(600),
+  primaryLabel: z.string().trim().min(2).max(50),
+  primaryHref: hrefSchema,
+  secondaryLabel: z.string().trim().min(2).max(50),
+  secondaryHref: hrefSchema,
+  location: z.string().trim().min(3).max(160),
+  imageUrl: z.string().trim().min(1).max(500),
+  imageAlt: z.string().trim().min(5).max(160),
+  benefits: z
+    .array(
+      z.object({
+        title: z.string().trim().min(2).max(60),
+        detail: z.string().trim().min(2).max(100),
+      }),
+    )
+    .min(1)
+    .max(6),
+});
+
+export const announcementSchema = z.object({
+  active: z.boolean(),
+  version: z.string().max(80).default(""),
+  title: z.string().trim().min(3).max(100),
+  body: z.string().trim().min(10).max(600),
+  imageUrl: z.string().max(500).nullable(),
+  ctaLabel: z.string().trim().min(2).max(50),
+  ctaHref: hrefSchema,
+});
+
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
@@ -118,7 +161,24 @@ export function normalizeSettings(rows: { key: string; value: unknown }[]): Site
 
   const seo = parseOr(seoSchema, { ...base.seo, ...asRecord(map.get("seo")) }, base.seo);
 
-  return { contact, social, admission, about, seo };
+  const rawHero = asRecord(map.get("hero"));
+  const hero = parseOr(
+    heroSchema,
+    {
+      ...base.hero,
+      ...rawHero,
+      benefits: Array.isArray(rawHero.benefits) ? rawHero.benefits : base.hero.benefits,
+    },
+    base.hero,
+  );
+
+  const announcement = parseOr(
+    announcementSchema,
+    { ...base.announcement, ...asRecord(map.get("announcement")) },
+    base.announcement,
+  );
+
+  return { contact, social, admission, about, seo, hero, announcement };
 }
 
 /** Promoción vigente: confirmada, con id activo y sin vencer. */

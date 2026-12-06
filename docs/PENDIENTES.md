@@ -8,7 +8,7 @@ actualizarlo cuando el colegio lo confirme.
 
 | Tema | Estado | Acción |
 | --- | --- | --- |
-| Credenciales de Supabase | No hay `.env.local` en este equipo | El usuario debe crear el proyecto, pegar URL/anon/service_role en `.env.local` y ejecutar las migraciones. Sin esto no se pueden probar login, RLS ni formularios reales. |
+| Credenciales de Supabase | Configuradas en `.env.local` (no versionado); RLS 7/7 y formulario verificados | Mantener las claves fuera del repositorio y rotarlas si se comparten. |
 | Código de la API anterior | No estaba en `referencia/` ni en `api/`; solo el HTML que llamaba a `/api/chat`, `/api/admission`, `/api/message` y `/api/reserve` | Se reimplementaron en Next.js + Supabase. **[CONFIRMAR]** dónde guardaba los datos el servicio anterior (por ejemplo, una hoja de cálculo) antes de retirarlo. |
 
 ## Decisiones del colegio

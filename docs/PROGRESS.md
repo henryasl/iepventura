@@ -12,7 +12,7 @@
 | 3. Admisión, mensajes y chatbot | Completada a nivel de código | Rutas con zod, honeypot, rate limit; chatbot con KB de servidor y Groq |
 | 4. Panel de administración y login por rol | Completada a nivel de código | 11 rutas de panel, CRUD, ajustes, admisiones, mensajes, usuarios |
 | 5. Intranet demo | Completada | 9 vistas con datos ficticios y competencias CNEB |
-| 6. Pruebas, accesibilidad, seguridad y documentación | Parcial | lint, typecheck, 35 tests y build OK; RLS/login reales pendientes de credenciales |
+| 6. Pruebas, accesibilidad, seguridad y documentación | Parcial | lint, typecheck, 35 tests y build OK; RLS 7/7 y formulario verificados; falta prueba manual de login/panel |
 
 ## Fase 0 · Entorno
 

@@ -117,6 +117,35 @@ const settings: SiteSettings = {
     description:
       "Institución Educativa Privada Ventura: Inicial y Primaria en Cono Sur, Tacna. Aprendizaje basado en proyectos, STEAM y neuroeducación.",
   },
+  hero: {
+    eyebrow: "Excelencia educativa",
+    title: "Educación que inspira el",
+    highlight: "futuro",
+    description:
+      "En VENTURA formamos líderes con sólidos valores, tecnología y una metodología centrada en el estudiante.",
+    primaryLabel: "Postula ahora",
+    primaryHref: "/#admision",
+    secondaryLabel: "Conócenos",
+    secondaryHref: "/#nosotros",
+    location: "Inicial y Primaria · Cono Sur, Tacna",
+    imageUrl: "/portada.png",
+    imageAlt: "Estudiantes de Inicial y Primaria de la I.E.P. Ventura",
+    benefits: [
+      { title: "Formación Integral", detail: "Académica y en valores" },
+      { title: "Innovación Educativa", detail: "Tecnología en aulas" },
+      { title: "Acompañamiento", detail: "Cercano a las familias" },
+      { title: "Excelencia Académica", detail: "En todos los niveles" },
+    ],
+  },
+  announcement: {
+    active: true,
+    version: "2027-admision-01",
+    title: "Admisión 2027",
+    body: "Hay descuentos especiales para nuevos ingresantes. Solicita información y conoce el proceso de admisión.",
+    imageUrl: "/portada.png",
+    ctaLabel: "Solicitar información",
+    ctaHref: "/#admision",
+  },
 };
 
 export const fallbackContent: SiteContent = {

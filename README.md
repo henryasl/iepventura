@@ -4,10 +4,10 @@ Plataforma para la **I.E.P. Ventura** (Tacna, Perú): web pública migrada, pane
 administradores e intranet de demostración para apoderados. Construida con Next.js 16 (App Router),
 TypeScript, Tailwind CSS 4, Supabase y despliegue previsto en Vercel.
 
-> **Estado actual:** el código de las tres partes está implementado y el proyecto compila. La
-> conexión real a Supabase **aún no se pudo verificar** porque no existe `.env.local` en este equipo.
-> La web pública funciona con el contenido de respaldo; el panel y la intranet requieren las
-> credenciales del proyecto. Ver [docs/PENDIENTES.md](docs/PENDIENTES.md).
+> **Estado actual:** el código de las tres partes está implementado y el proyecto compila. El
+> proyecto Supabase ya está configurado en `.env.local` (no versionado). La lectura pública, RLS y
+> el formulario de admisión fueron verificados contra la base real. Ver
+> [docs/QA.md](docs/QA.md) y [docs/PENDIENTES.md](docs/PENDIENTES.md).
 
 ## 1. Stack
 
@@ -165,6 +165,7 @@ npm run lint       -> OK
 npm run typecheck  -> OK
 npm run test       -> 6 archivos, 35 pruebas OK
 npm run build    -> OK (incluye prebuild typecheck)
+node scripts/verify-security.mjs -> 7/7 comprobaciones OK
 ```
 
 Las comprobaciones RLS reales requieren credenciales y se ejecutan con:

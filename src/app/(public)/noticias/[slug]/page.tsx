@@ -24,9 +24,18 @@ export async function generateMetadata({
     openGraph: {
       title: item.title,
       description: item.excerpt,
+      url: `/noticias/${item.slug}`,
       type: "article",
       publishedTime: item.publishedAt ?? undefined,
-      images: item.coverImage ? [item.coverImage] : undefined,
+      images: item.coverImage
+        ? [item.coverImage]
+        : [{ url: "/portada.png", width: 1584, height: 672, alt: "I.E.P. Ventura" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: item.title,
+      description: item.excerpt,
+      images: [item.coverImage ?? "/portada.png"],
     },
   };
 }
