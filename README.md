@@ -21,7 +21,6 @@ TypeScript, Tailwind CSS 4, Supabase y despliegue previsto en Vercel.
 | Supabase JS / SSR | 2.120.0 / 0.12.7 |
 | Zod | 4.6.7 |
 | Vitest | 5.1.2 |
-| Lottie | lottie-react 3.1.2 (sin `latest` desde unpkg) |
 
 ## 2. Estructura
 
@@ -73,6 +72,7 @@ configuración.
 | `DEMO_PARENT_PASSWORD` | login de la demo | **no** |
 | `CRON_SECRET` | `/api/cron/keepalive` y sal del hash de IP | **no** |
 | `NEXT_PUBLIC_SITE_URL` | metadatos, sitemap y JSON-LD | sí |
+| `GOOGLE_SITE_VERIFICATION` | verificación de Google Search Console (opcional) | no |
 
 `.env.local` está en `.gitignore`. Nunca uses `NEXT_PUBLIC_` con `service_role`.
 
@@ -146,6 +146,8 @@ El seed es idempotente (`on conflict do nothing`), así que no sobrescribe cambi
 - Chatbot: base de conocimiento armada en servidor; guarda reservas con `origen = chatbot`.
 - Autenticación y roles: Supabase Auth + `profiles` + RLS + trigger de protección de rol.
 - Panel: CRUD de contenido, ajustes, admisiones, mensajes, usuarios y auditoría.
+- Portada editable: textos del hero, imagen, botones y beneficios desde `/admin/contenido`.
+- Comunicado modal editable y activable desde `/admin/contenido`.
 - Storage: bucket `site-images` con lectura pública y escritura solo admin (el panel acepta URL;
   la carga de archivos queda preparada a nivel de bucket/políticas).
 - Cron keepalive y exportación CSV.

@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 0. Entorno e instalación | Completada | Node 24.12.0, npm 11.19.1, git 2.51.2; Next 16.5.0; build OK |
 | 1. Base, tema, migraciones, RLS, seed y usuarios | Completada a nivel de código | 3 migraciones + seed + `scripts/create-users.mjs`; falta aplicar en Supabase |
-| 2. Web pública migrada con contenido y respaldo | Completada | Rutas 200 con contenido de respaldo; diseño con tokens; Lottie local |
+| 2. Web pública migrada con contenido y respaldo | Completada | Rutas 200 con contenido real/respaldo; diseño con tokens; portada con imagen local |
 | 3. Admisión, mensajes y chatbot | Completada a nivel de código | Rutas con zod, honeypot, rate limit; chatbot con KB de servidor y Groq |
 | 4. Panel de administración y login por rol | Completada a nivel de código | 11 rutas de panel, CRUD, ajustes, admisiones, mensajes, usuarios |
 | 5. Intranet demo | Completada | 9 vistas con datos ficticios y competencias CNEB |
@@ -43,14 +43,14 @@ docker -v      no instalado
 
 ## Fase 2 · Web pública
 
-- Inicio con barra superior, menú de escritorio y móvil, hero con Lottie, nosotros con tabs,
+- Inicio con barra superior, menú de escritorio y móvil, hero con portada.png, nosotros con tabs,
   niveles, talleres, admisión, vista previa de la intranet, noticias, equipo condicional, FAQ,
   ubicación y pie con formulario.
 - Páginas `/inicial`, `/primaria`, `/noticias`, `/noticias/[slug]`, `/privacidad` y
   `/libro-de-reclamaciones`.
 - Contenido desde Supabase con `getContent()`, timeout de 2.5 s y respaldo local.
 - SEO: metadatos, Open Graph, JSON-LD de School, sitemap y robots.
-- Correcciones: sin Tailwind CDN, sin Lottie `latest`, sin modal bloqueante, sin `alert()`,
+- Correcciones: sin Tailwind CDN, sin Lottie, sin modal bloqueante, sin `alert()`,
   consentimiento en formularios, menú móvil con Equipo cuando hay datos, contraste del amarillo.
 
 ## Fase 3 · API

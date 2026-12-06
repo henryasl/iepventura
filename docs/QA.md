@@ -133,8 +133,7 @@ npx lighthouse http://localhost:3000 --view
    verificó que la home renderiza las secciones.
 2. Tailwind 4 no se procesaba con el loader de Turbopack del scaffold. Se cambió a
    `@tailwindcss/postcss` y se eliminó el CDN.
-3. `lottie-react` 3.x ya no exporta un componente por defecto: se usa la exportación nombrada
-   `Lottie` y la prop `src`.
+3. Se retiró Lottie y la dependencia `lottie-react`; el hero usa `public/portada.png`.
 4. El sandbox bloquea `child_process.fork`; se habilitó `experimental.workerThreads` para el
    build. `prebuild` ejecuta typecheck y Next omite su validación interna de tipos.
 5. Las fechas `YYYY-MM-DD` se mostraban un día antes por la zona horaria; se normalizan a
