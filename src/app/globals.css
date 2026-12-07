@@ -39,6 +39,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* El header es sticky: deja aire al navegar a #nosotros, #niveles, etc. */
+    scroll-padding-top: 7.5rem;
+  }
+
+  @media (max-width: 640px) {
+    html {
+      scroll-padding-top: 7rem;
+    }
   }
 
   body {

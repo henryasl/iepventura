@@ -31,6 +31,10 @@ export function ChatWidget({
   const [reservation, setReservation] = useState<ChatReservation>(emptyReservation);
   const messagesRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const chatPanelRef = useRef<HTMLDivElement>(null);
+  const waMenuRef = useRef<HTMLDivElement>(null);
+  const chatButtonRef = useRef<HTMLButtonElement>(null);
+  const waButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (open) {
@@ -42,6 +46,38 @@ export function ChatWidget({
   useEffect(() => {
     messagesRef.current?.scrollTo({ top: messagesRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, pending]);
+
+  // Cierra el chat y el menú de WhatsApp al hacer clic fuera de ellos.
+  useEffect(() => {
+    if (!open && !waOpen) return;
+
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+
+      if (chatPanelRef.current?.contains(target)) return;
+      if (waMenuRef.current?.contains(target)) return;
+      if (chatButtonRef.current?.contains(target)) return;
+      if (waButtonRef.current?.contains(target)) return;
+
+      setOpen(false);
+      setWaOpen(false);
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        setWaOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, waOpen]);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -95,7 +131,10 @@ export function ChatWidget({
     <>
       <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
         {waOpen ? (
-          <div className="w-56 rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl">
+          <div
+            ref={waMenuRef}
+            className="w-56 rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl"
+          >
             <p className="mb-2 text-sm font-bold text-ventura-purple">Escríbenos por WhatsApp</p>
             <div className="space-y-1.5">
               {whatsappTopics.map((topic) => (
@@ -114,6 +153,7 @@ export function ChatWidget({
 
         <div className="flex items-center gap-2">
           <button
+            ref={chatButtonRef}
             type="button"
             onClick={() => {
               setOpen((value) => !value);
@@ -127,6 +167,7 @@ export function ChatWidget({
             Chat
           </button>
           <button
+            ref={waButtonRef}
             type="button"
             onClick={() => {
               setWaOpen((value) => !value);
@@ -143,6 +184,7 @@ export function ChatWidget({
 
       {open ? (
         <div
+          ref={chatPanelRef}
           id="chat-panel"
           role="dialog"
           aria-label="Asistente virtual de Ventura"

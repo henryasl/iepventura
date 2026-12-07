@@ -34,7 +34,7 @@ export function SiteHeader({
   return (
     <header className="sticky top-0 z-40 border-b border-ventura-border bg-white/95 shadow-sm backdrop-blur">
       <div className="bg-ventura-purple text-white">
-        <div className="container-ventura flex min-h-10 items-center justify-between gap-3 py-2 text-sm">
+        <div className="container-ventura flex min-h-9 items-center justify-between gap-3 py-1 text-sm">
           <div className="flex items-center gap-4">
             <a
               href={`tel:${contact.phone}`}
@@ -100,7 +100,7 @@ export function SiteHeader({
         </div>
       </div>
 
-      <div className="container-ventura flex items-center justify-between gap-4 py-3">
+      <div className="container-ventura flex items-center justify-between gap-4 py-2.5">
         <Link href="/" className="flex items-center gap-3" aria-label="I.E.P. Ventura, ir al inicio">
           <Image
             src="/logo_.png"
