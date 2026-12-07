@@ -34,13 +34,13 @@ export function SiteHeader({
   return (
     <header className="sticky top-0 z-40 border-b border-ventura-border bg-white/95 shadow-sm backdrop-blur">
       <div className="bg-ventura-purple text-white">
-        <div className="container-ventura flex min-h-9 items-center justify-between gap-3 py-1 text-sm">
+        <div className="container-ventura flex min-h-8 items-center justify-between gap-3 py-1 text-xs">
           <div className="flex items-center gap-4">
             <a
               href={`tel:${contact.phone}`}
               className="inline-flex items-center gap-2 font-semibold hover:text-ventura-yellow"
             >
-              <Phone aria-hidden className="size-4 text-ventura-yellow" />
+              <Phone aria-hidden className="size-3.5 text-ventura-yellow" />
               <span className="hidden sm:inline">{contact.phoneDisplay}</span>
               <span className="sr-only sm:hidden">Llamar al {contact.phoneDisplay}</span>
             </a>
@@ -48,7 +48,7 @@ export function SiteHeader({
               href={`mailto:${contact.email}`}
               className="hidden items-center gap-2 font-semibold hover:text-ventura-yellow md:inline-flex"
             >
-              <Mail aria-hidden className="size-4 text-ventura-yellow" />
+              <Mail aria-hidden className="size-3.5 text-ventura-yellow" />
               {contact.email}
             </a>
           </div>
@@ -63,7 +63,7 @@ export function SiteHeader({
                   aria-label="Facebook del colegio"
                   className="rounded p-1 hover:text-ventura-yellow"
                 >
-                  <FacebookIcon className="size-4" />
+                  <FacebookIcon className="size-3.5" />
                 </a>
               ) : null}
               {instagram ? (
@@ -74,7 +74,7 @@ export function SiteHeader({
                   aria-label="Instagram del colegio"
                   className="rounded p-1 hover:text-ventura-yellow"
                 >
-                  <InstagramIcon className="size-4" />
+                  <InstagramIcon className="size-3.5" />
                 </a>
               ) : null}
               {tiktok ? (
@@ -85,22 +85,22 @@ export function SiteHeader({
                   aria-label="TikTok del colegio"
                   className="rounded p-1 hover:text-ventura-yellow"
                 >
-                  <TikTokIcon className="size-4" />
+                  <TikTokIcon className="size-3.5" />
                 </a>
               ) : null}
             </div>
             <Link
               href="/intranet/login"
-              className="inline-flex min-h-9 items-center gap-2 rounded-full border border-ventura-yellow px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide text-ventura-yellow transition hover:bg-ventura-yellow hover:text-ventura-purple"
+              className="inline-flex min-h-8 items-center gap-2 rounded-full border border-ventura-yellow px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-ventura-yellow transition hover:bg-ventura-yellow hover:text-ventura-purple"
             >
-              <Lock aria-hidden className="size-3.5" />
+              <Lock aria-hidden className="size-3" />
               Intranet
             </Link>
           </div>
         </div>
       </div>
 
-      <div className="container-ventura flex items-center justify-between gap-4 py-2.5">
+      <div className="container-ventura flex items-center justify-between gap-4 py-2">
         <Link href="/" className="flex items-center gap-3" aria-label="I.E.P. Ventura, ir al inicio">
           <Image
             src="/logo_.png"
