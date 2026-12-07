@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     description: "Novedades, eventos y logros de la I.E.P. Ventura en Tacna.",
     url: "/noticias",
     type: "website",
-    images: [{ url: "/portada.png", width: 1584, height: 672, alt: "I.E.P. Ventura" }],
+    images: [{ url: "/portada.png", width: 1751, height: 992, alt: "I.E.P. Ventura" }],
   },
   twitter: {
     card: "summary_large_image",

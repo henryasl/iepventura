@@ -29,7 +29,7 @@ export async function generateMetadata({
       publishedTime: item.publishedAt ?? undefined,
       images: item.coverImage
         ? [item.coverImage]
-        : [{ url: "/portada.png", width: 1584, height: 672, alt: "I.E.P. Ventura" }],
+        : [{ url: "/portada.png", width: 1751, height: 992, alt: "I.E.P. Ventura" }],
     },
     twitter: {
       card: "summary_large_image",

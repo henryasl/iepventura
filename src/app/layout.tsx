@@ -44,8 +44,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/portada.png",
-        width: 1584,
-        height: 672,
+        width: 1751,
+        height: 992,
         alt: "Estudiantes de la I.E.P. Ventura",
       },
     ],

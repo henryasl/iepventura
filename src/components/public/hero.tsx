@@ -95,8 +95,8 @@ export function Hero({
               <Image
                 src={hero.imageUrl}
                 alt={hero.imageAlt}
-                width={1584}
-                height={672}
+                width={1751}
+                height={992}
                 priority
                 sizes="(max-width: 1024px) 100vw, 48vw"
                 className="relative h-auto w-full object-contain"

@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description: level ? `${level.tagline}. ${level.ageRange}.` : undefined,
       url: "/primaria",
       type: "website",
-      images: [{ url: "/portada.png", width: 1584, height: 672, alt: "Estudiantes de la I.E.P. Ventura" }],
+      images: [{ url: "/portada.png", width: 1751, height: 992, alt: "Estudiantes de la I.E.P. Ventura" }],
     },
     twitter: {
       card: "summary_large_image",
