@@ -1,14 +1,15 @@
 # Archivos de referencia y desarrollo que no deben subirse al build de Vercel.
-api/
-referencia/
-.npm-cache/
-.chrome-data/
-docs/
-tests/
-supabase/
-primaria.html
-web.png
-banner.png
-icono.png
-logo_.png
-AGENTS.md
+# Las barras iniciales son importantes: evitan excluir src/lib/supabase o src/app/api.
+/api/
+/referencia/
+/.npm-cache/
+/.chrome-data/
+/docs/
+/tests/
+/supabase/
+/primaria.html
+/web.png
+/banner.png
+/icono.png
+/logo_.png
+/AGENTS.md

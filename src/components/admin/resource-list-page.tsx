@@ -78,7 +78,7 @@ export async function ResourceListPage({
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {data.map((row) => {
+                {data.map((row: Record<string, unknown>) => {
                   const record = row as Record<string, unknown>;
                   const id = String(record.id);
                   const published = Boolean(record.published);
