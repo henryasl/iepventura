@@ -37,9 +37,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: {
     // El sandbox local bloquea child_process.fork; los workers por hilo sí funcionan.
-    workerThreads: true,
+    // En Vercel se usa el proceso estándar; en Windows local, hilos para el sandbox.
+    workerThreads: !process.env.VERCEL,
     // Permite subir la imagen de Nosotros (máx. 5 MB en el bucket) por Server Action.
-    serverActions: { bodySizeLimit: "6mb" },
+    serverActions: { bodySizeLimit: "5mb" },
   },
   typescript: {
     // El script "prebuild" ejecuta "npm run typecheck" antes de compilar. Así el

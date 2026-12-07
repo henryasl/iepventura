@@ -165,8 +165,8 @@ export async function saveSettingsAction(
       if (!allowedTypes.includes(aboutImage.type)) {
         return { ok: false, message: "La imagen debe ser JPG, PNG, WebP o AVIF." };
       }
-      if (aboutImage.size > 5 * 1024 * 1024) {
-        return { ok: false, message: "La imagen no puede superar los 5 MB." };
+      if (aboutImage.size > 4 * 1024 * 1024) {
+        return { ok: false, message: "La imagen no puede superar los 4 MB." };
       }
 
       const safeName = aboutImage.name

@@ -139,7 +139,7 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
                 className="block w-full text-sm text-slate-600 file:mr-4 file:rounded-full file:border-0 file:bg-ventura-purple file:px-4 file:py-2 file:text-sm file:font-bold file:text-white hover:file:bg-ventura-light"
               />
               <p className="mt-1 text-xs text-slate-500">
-                JPG, PNG, WebP o AVIF. Máximo 5 MB. Si no subes archivo, se usa la URL.
+                JPG, PNG, WebP o AVIF. Máximo 4 MB. Si no subes archivo, se usa la URL.
               </p>
             </div>
             <Field
