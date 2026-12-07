@@ -55,6 +55,10 @@ export default async function HomePage() {
   const content = await getContent();
   const { settings, levels, workshops, news, team, faqs } = content;
   const mapUrl = safeHttpUrl(settings.contact.mapUrl);
+  const aboutImage = settings.about.imageUrl;
+  const aboutImageIsOptimizable =
+    aboutImage.startsWith("/") ||
+    /^https:\/\/[^/]+\.supabase\.co\/storage\/v1\/object\/public\//.test(aboutImage);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -107,14 +111,25 @@ export default async function HomePage() {
               aria-hidden="true"
               className="absolute -left-4 -top-4 size-24 rounded-full bg-ventura-yellow/30"
             />
-            <Image
-              src="/nosotros.jpg"
-              alt="Estudiantes y docentes de I.E.P. Ventura compartiendo una actividad"
-              width={1280}
-              height={960}
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="relative z-10 h-[380px] w-full rounded-3xl object-cover shadow-soft"
-            />
+            <div className="relative z-10 h-[380px] w-full overflow-hidden rounded-3xl shadow-soft">
+              {aboutImageIsOptimizable ? (
+                <Image
+                  src={aboutImage}
+                  alt={settings.about.imageAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={aboutImage}
+                  alt={settings.about.imageAlt}
+                  className="size-full object-cover"
+                  loading="lazy"
+                />
+              )}
+            </div>
             <div
               aria-hidden="true"
               className="absolute -bottom-5 -right-5 hidden h-full w-full rounded-3xl border-4 border-ventura-purple md:block"

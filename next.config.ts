@@ -38,6 +38,8 @@ const nextConfig: NextConfig = {
   experimental: {
     // El sandbox local bloquea child_process.fork; los workers por hilo sí funcionan.
     workerThreads: true,
+    // Permite subir la imagen de Nosotros (máx. 5 MB en el bucket) por Server Action.
+    serverActions: { bodySizeLimit: "6mb" },
   },
   typescript: {
     // El script "prebuild" ejecuta "npm run typecheck" antes de compilar. Así el

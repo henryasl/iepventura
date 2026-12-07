@@ -102,19 +102,6 @@ export async function saveSettingsAction(
     };
   }
 
-  const about = aboutSchema.safeParse({
-    methodology: text(formData, "about_methodology"),
-    methodologyBullets: lines(formData, "about_methodologyBullets"),
-    mission: text(formData, "about_mission"),
-    vision: text(formData, "about_vision"),
-    history: text(formData, "about_history"),
-    historyBullets: lines(formData, "about_historyBullets"),
-    commitments: lines(formData, "about_commitments"),
-  });
-  if (!about.success) {
-    return { ok: false, message: `Nosotros: ${about.error.issues[0]?.message ?? "datos inválidos"}` };
-  }
-
   const seo = seoSchema.safeParse({
     title: text(formData, "seo_title"),
     description: text(formData, "seo_description"),
@@ -169,6 +156,51 @@ export async function saveSettingsAction(
 
   try {
     const { supabase, profile } = await requireAdmin();
+
+    let aboutImageUrl = text(formData, "about_imageUrl");
+    const aboutImage = formData.get("about_image");
+
+    if (aboutImage instanceof File && aboutImage.size > 0) {
+      const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/avif"];
+      if (!allowedTypes.includes(aboutImage.type)) {
+        return { ok: false, message: "La imagen debe ser JPG, PNG, WebP o AVIF." };
+      }
+      if (aboutImage.size > 5 * 1024 * 1024) {
+        return { ok: false, message: "La imagen no puede superar los 5 MB." };
+      }
+
+      const safeName = aboutImage.name
+        .toLowerCase()
+        .replace(/[^a-z0-9._-]/g, "-")
+        .slice(-80);
+      const path = `about/${Date.now()}-${safeName}`;
+      const { error: uploadError } = await supabase.storage.from("site-images").upload(path, aboutImage, {
+        contentType: aboutImage.type,
+        upsert: false,
+      });
+
+      if (uploadError) {
+        return { ok: false, message: "No se pudo subir la imagen de Nosotros." };
+      }
+
+      const { data: publicUrlData } = supabase.storage.from("site-images").getPublicUrl(path);
+      aboutImageUrl = publicUrlData.publicUrl;
+    }
+
+    const about = aboutSchema.safeParse({
+      methodology: text(formData, "about_methodology"),
+      methodologyBullets: lines(formData, "about_methodologyBullets"),
+      mission: text(formData, "about_mission"),
+      vision: text(formData, "about_vision"),
+      history: text(formData, "about_history"),
+      historyBullets: lines(formData, "about_historyBullets"),
+      commitments: lines(formData, "about_commitments"),
+      imageUrl: aboutImageUrl,
+      imageAlt: text(formData, "about_imageAlt"),
+    });
+    if (!about.success) {
+      return { ok: false, message: `Nosotros: ${about.error.issues[0]?.message ?? "datos inválidos"}` };
+    }
 
     const { data: existingAnnouncement } = await supabase
       .from("site_settings")

@@ -59,6 +59,8 @@ export interface AboutSettings {
   history: string;
   historyBullets: string[];
   commitments: string[];
+  imageUrl: string;
+  imageAlt: string;
 }
 
 export interface SeoSettings {

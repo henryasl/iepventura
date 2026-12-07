@@ -105,7 +105,7 @@ export function AnnouncementModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-ventura-purple/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex animate-fade-in items-center justify-center bg-ventura-purple/75 p-4 backdrop-blur-sm"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) close();
       }}
@@ -116,7 +116,7 @@ export function AnnouncementModal({
         aria-modal="true"
         aria-labelledby="announcement-title"
         aria-describedby="announcement-body"
-        className="relative max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-3xl border-4 border-ventura-yellow bg-white shadow-2xl"
+        className="relative max-h-[90dvh] w-full max-w-lg animate-modal-in overflow-y-auto rounded-3xl border-4 border-ventura-yellow bg-white shadow-2xl"
       >
         <button
           ref={closeRef}

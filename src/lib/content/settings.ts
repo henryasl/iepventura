@@ -61,6 +61,8 @@ export const aboutSchema = z.object({
   history: z.string().min(20).max(2000),
   historyBullets: z.array(z.string().min(2).max(160)).max(12),
   commitments: z.array(z.string().min(2).max(160)).max(12),
+  imageUrl: z.string().trim().min(1).max(500),
+  imageAlt: z.string().trim().min(5).max(160),
 });
 
 export const seoSchema = z.object({

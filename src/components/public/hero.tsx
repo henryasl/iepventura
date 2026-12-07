@@ -18,11 +18,11 @@ export function Hero({
     <section id="inicio" className="relative scroll-mt-24 overflow-hidden bg-white">
       <div
         aria-hidden="true"
-        className="blob absolute -right-32 -top-32 h-[420px] w-[520px] bg-purple-100/70"
+        className="blob absolute -right-32 -top-32 h-[420px] w-[520px] animate-floaty bg-purple-100/70"
       />
       <div
         aria-hidden="true"
-        className="absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-ventura-yellow/15"
+        className="absolute -bottom-20 -left-20 h-72 w-72 animate-floaty rounded-full bg-ventura-yellow/15"
       />
       <div
         aria-hidden="true"
@@ -32,12 +32,12 @@ export function Hero({
       <div className="container-ventura relative pt-8 md:pt-12">
         <div className="grid items-center gap-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-6">
           <div className="text-center lg:text-left">
-            <span className="inline-flex items-center gap-2 rounded-full border border-ventura-yellow bg-ventura-yellow/15 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-ventura-purple">
+            <span className="inline-flex animate-fade-up items-center gap-2 rounded-full border border-ventura-yellow bg-ventura-yellow/15 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-ventura-purple">
               <Star aria-hidden className="size-3.5 fill-ventura-yellow text-ventura-yellow" />
               {hero.eyebrow}
             </span>
 
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-ventura-purple sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="mt-5 animate-fade-up text-4xl font-extrabold leading-[1.08] tracking-tight text-ventura-purple sm:text-5xl lg:text-[3.4rem]" style={{ animationDelay: "80ms" }}>
               {hero.title}{" "}
               <span className="relative inline-block whitespace-nowrap">
                 <span
@@ -48,11 +48,11 @@ export function Hero({
               </span>
             </h1>
 
-            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-600 md:text-lg lg:mx-0">
+            <p className="mx-auto mt-5 max-w-xl animate-fade-up text-base leading-relaxed text-slate-600 md:text-lg lg:mx-0" style={{ animationDelay: "150ms" }}>
               {hero.description}
             </p>
 
-            <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+            <div className="mt-7 flex animate-fade-up flex-col justify-center gap-3 sm:flex-row lg:justify-start" style={{ animationDelay: "220ms" }}>
               <Link
                 href={hero.primaryHref}
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ventura-purple px-7 py-3 font-bold text-white shadow-lg transition hover:bg-ventura-light"
@@ -69,7 +69,7 @@ export function Hero({
               </Link>
             </div>
 
-            <p className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-slate-500">
+            <p className="mt-5 inline-flex animate-fade-up items-center gap-2 text-sm font-semibold text-slate-500" style={{ animationDelay: "290ms" }}>
               <MapPin aria-hidden className="size-4 shrink-0 text-ventura-purple" />
               <span>
                 {hero.location} · Admisión {admissionYear}

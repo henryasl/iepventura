@@ -111,6 +111,8 @@ const settings: SiteSettings = {
       "Primaria: pensamiento crítico, lectura y matemáticas.",
       "Trabajo cercano con madres y padres de familia.",
     ],
+    imageUrl: "/nosotros.jpg",
+    imageAlt: "Estudiantes y docentes de I.E.P. Ventura compartiendo una actividad",
   },
   seo: {
     title: "I.E.P. Ventura | Educación para el futuro",

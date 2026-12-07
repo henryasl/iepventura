@@ -124,7 +124,49 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
         </div>
       </Section>
 
-      <Section title="Nosotros" description="Metodología, misión, visión e historia.">
+      <Section title="Nosotros" description="Metodología, misión, visión, historia e imagen.">
+        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="about_image" className="mb-1 block text-sm font-bold text-slate-700">
+                Cambiar imagen de Nosotros
+              </label>
+              <input
+                id="about_image"
+                name="about_image"
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/avif"
+                className="block w-full text-sm text-slate-600 file:mr-4 file:rounded-full file:border-0 file:bg-ventura-purple file:px-4 file:py-2 file:text-sm file:font-bold file:text-white hover:file:bg-ventura-light"
+              />
+              <p className="mt-1 text-xs text-slate-500">
+                JPG, PNG, WebP o AVIF. Máximo 5 MB. Si no subes archivo, se usa la URL.
+              </p>
+            </div>
+            <Field
+              label="URL de la imagen"
+              name="about_imageUrl"
+              defaultValue={about.imageUrl}
+              required
+              help="Puede ser /nosotros.jpg o la URL pública de Supabase Storage."
+            />
+            <Field
+              label="Texto alternativo"
+              name="about_imageAlt"
+              defaultValue={about.imageAlt}
+              required
+              className="sm:col-span-2"
+            />
+          </div>
+          {about.imageUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={about.imageUrl}
+              alt={about.imageAlt}
+              className="mt-3 h-40 w-full max-w-sm rounded-xl border border-slate-200 object-cover"
+            />
+          ) : null}
+        </div>
+
         <TextArea label="Metodología" name="about_methodology" defaultValue={about.methodology} rows={5} />
         <TextArea label="Viñetas de metodología (una por línea)" name="about_methodologyBullets" defaultValue={about.methodologyBullets.join("\n")} rows={4} />
         <TextArea label="Misión" name="about_mission" defaultValue={about.mission} rows={4} />

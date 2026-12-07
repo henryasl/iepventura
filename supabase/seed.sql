@@ -113,7 +113,9 @@ insert into public.site_settings (key, value, description) values
       "Inicial: estimular lenguaje, motricidad y autonomía.",
       "Primaria: pensamiento crítico, lectura y matemáticas.",
       "Trabajo cercano con madres y padres de familia."
-    ]
+    ],
+    "imageUrl": "/nosotros.jpg",
+    "imageAlt": "Estudiantes y docentes de I.E.P. Ventura compartiendo una actividad"
   }
   $json$::jsonb,
   'Textos institucionales de Nosotros.'
